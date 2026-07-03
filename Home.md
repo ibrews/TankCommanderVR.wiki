@@ -1,5 +1,7 @@
 # Tank Commander VR
 
+![Tank Commander VR](banner.png)
+
 A VR tank game for Meta Quest, built with [Godot 4](https://godotengine.org/)
 (Mobile renderer + OpenXR). You sit inside a one-man turret modeled on real
 armored-vehicle crew stations and physically operate everything — flip the
