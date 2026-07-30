@@ -1,53 +1,82 @@
 # How to Play
 
+*Last synced with the codebase: 2026-07-30, v0.6.29.*
+
 ## Modes
 
-- **Solo** waves on 10 battlefields — outdoor, city, town, mudpit, castle,
-  gymnasium, beach, island, volcano, baby room — plus a **DEBUG: KITCHEN
-  SINK** level with one of every enemy type at close range, for fast
-  smoke-testing. Easy / medium / hard difficulty. Day / golden hour /
-  night-ops stealth (headlights trade visibility for detection).
+- **Solo** waves across 13 battlefields — outdoor, city, town, mudpit,
+  castle, gymnasium, beach, island, archipelago, volcano (flowing lava,
+  lethal eruptions), baby room (killable boss), and moon — plus a
+  **DEBUG: KITCHEN SINK** level with one of every enemy type at close
+  range, for fast smoke-testing. Easy / medium / hard difficulty. Day /
+  golden hour / night-ops stealth (each level now has its own lighting
+  personality, not one global noon — see [Architecture](Architecture)).
+  Weather (fog/rain/storm) and silly mutators (low-g, underwater, balloon,
+  paintball) layer on top.
 - **ENDLESS TOUR** hops to a random new battlefield every three cleared
   waves and keeps your score rolling.
-- **Silly mutators**: low-g, underwater, balloon, paintball.
-- **Five vehicles**: tank, plane, biplane, helicopter, and The Runner
-  (on-foot with arm-swing sprinting).
-- **On-foot mode**: dismount your vehicle and walk. Sprint by pumping your
-  arms, grapple-swing, and climb — using three pickable items found in the
-  world (grapple hook, climbing gloves, energy drink). Walk back to your
-  abandoned vehicle's seat and squeeze either grip to climb back in.
-- **Co-op** over LAN: one headset drives + machine-guns, the other runs the
-  turret. Both players render as full Rec-Room-style procedural avatars to
-  each other (hip/head/hand IK, no imported skeletal assets), whether
-  seated or on-foot.
-- **Versus**: tank duel, first to five.
+- **Seven vehicles**: tank, jeep, boat (gunboat), plane, biplane,
+  helicopter, and The Runner (on-foot).
+- **On-foot mode**: dismount your vehicle and walk, sprint (arm-swing or a
+  stick-sprint toggle), grapple-swing, and climb — using pickable items
+  found in the world (grapple hook, climbing gloves, energy drink,
+  coffee). Climbing works on terrain, buildings, rocks, trees, and castle
+  walls. Walk back to your abandoned vehicle's seat and squeeze either grip
+  (or hold left trigger) to climb back in.
+- **Co-op**: LAN if a host is on the network, otherwise the game falls back
+  to an online relay automatically — no manual setup either way. One
+  headset drives + machine-guns, the other runs the turret (seat-swap
+  hotkey to trade). Both players render as full Rec-Room-style procedural
+  avatars to each other (hip/head/hand IK, no imported skeletal assets),
+  seated or on-foot, with names and team colors.
+- **Versus**: tank/jeep/boat/plane duel, first to five, with a live round
+  timer/scoreboard and host god-mode (change map/mode/difficulty, spawn
+  bots on the fly).
 - New players get voice coaching and cockpit hints; veterans can switch
   **HELP: OFF** in the menu and the tank computer stops repeating itself.
 
 ## Controls
 
-### Thumbsticks (fully working — recommended for now)
+### Global (any vehicle, on foot, or in the menu)
 
 | Input | Action |
 |---|---|
-| X / L-stick click | Auto start ritual (battery + engine) |
-| Left stick | Drive (tracks mix automatically) |
-| Right stick | Turret traverse / gun elevation |
-| Right trigger | Fire cannon (auto-reloads) |
-| A (hold) | Coax machine gun |
-| B | Fire rocket salvo |
-| Y | Recalibrate seat height |
+| Right stick click | Cycle camera — 1st / 3rd / far-3rd person (**seated only**; on-foot is first-person) |
+| Left stick click | Restart level (solo) / leave to hangar (multiplayer) |
+| Left Y — tap | Recalibrate seated position · hold ~1s respawns/resets the run |
+| Right B — tap | Fire rocket salvo (stick fallback) · hold ~1s toggles the cockpit HUD |
+| Right A — tap | Cycle radio station · hold = coax machine gun |
+| Hold left trigger ~1s (seated, empty hand) | Exit the current vehicle |
+| Hold left trigger (on foot, near an abandoned seat) | Climb back in |
+| Either menu button | Pause (solo only) |
 
-### Physical grab/poke (in progress — see [Known Issues](Known-Issues))
+### Seated in the tank
 
-The cockpit is built entirely from real, physically-modeled controls
-meant to be grabbed and poked by hand — flip the battery master, hold the
-starter, grab the twin tillers to drive, work the turret joystick, cycle
-the breech lever to reload, arm the rocket console behind its red safety
-cover. The interaction logic is fully implemented and unit-tested, but a
-discovery bug currently prevents the real VR rig from finding controls by
-hand proximity, so physically reaching for a lever doesn't register yet in
-a real headset. Use the thumbstick controls above until that's fixed.
+| Input | Action |
+|---|---|
+| Twin floor tillers (grab), or left stick + right trigger | Drive |
+| Turret joystick (grab), or right stick | Aim |
+| Trigger (gripping the stick) / grip (empty hand) | Fire cannon |
+| Breech lever (grab + pull) | Reload |
+| Rocket console: safety cover → ARM → red button | Fire a 2-rocket salvo |
+| Battery → hold green STARTER → gear to D, or X | Start (X skips the ritual) |
+| Grips + Y | Swap driver ↔ gunner seat |
+
+Every other vehicle (jeep, boat, plane, biplane, helicopter) has its own
+physically-modeled control set — see
+[docs/CONTROLS.md](https://github.com/ibrews/TankCommanderVR/blob/master/docs/CONTROLS.md)
+in the repo for the full per-vehicle table, including the helicopter's
+distinct collective/cyclic/pedal scheme.
+
+### Physical grab/poke
+
+The cockpit is built entirely from real `VRControl` levers, switches,
+knobs, and buttons meant to be grabbed and poked by hand — flip the
+battery switch, pull the starter, work the tillers, cycle the breech
+lever, turn the radio knob, grab the jeep's steering wheel. This has been
+fully working since v0.6.6 (an earlier version of this page tracked a
+discovery bug here — see [Known Issues](Known-Issues) for the correction).
+Follow the yellow hints on the front wall the first time through.
 
 ### Hand tracking
 
@@ -72,8 +101,11 @@ rebuild needed.
 ## Performance (measured on Quest 3S)
 
 Golden-hour beach, full combat demo, glow + fill-light on: locked 72/72
-fps, App GPU 9.2 ms average of the 13.8 ms budget (v0.6.0). Glow costs
-under 1 ms on the Adreno 740. Foveation ships at level 2. Foveation, glow,
+fps, App GPU 9.2 ms average of the 13.8 ms budget (v0.6.0). This number
+predates v0.6.29, which found foveated rendering had likely never actually
+been engaging (a required viewport flag was missing) and which turned on
+real-time shadows for the first time — see
+[Known Issues](Known-Issues) for the re-measurement note. Foveation, glow,
 and 40+ gameplay dials are runtime-tunable via `tuning.cfg` above;
 `autostart.cfg` in the same directory boots the game into a self-playing
 demo scene for hands-off profiling:
@@ -88,12 +120,15 @@ delay=6.0
 
 ## Getting the game
 
-Sideload the APK from [Releases](https://github.com/ibrews/TankCommanderVR/releases)
-onto a Quest 2/3/Pro:
+**[Get it on App Lab](https://www.meta.com/s/6mSdrdXX6)** (recommended) —
+open that link on your headset, accept the invite, and install like any
+other Quest app; future updates then show up as a normal "Update" in your
+App Lab library.
+
+Or sideload the APK from
+[Releases](https://github.com/ibrews/TankCommanderVR/releases) onto a
+Quest 2/3/Pro:
 
 ```
 adb install -r -g TankCommanderVR.apk
 ```
-
-Or via the App Lab alpha channel invite link (ask in the repo's Discussions
-or Issues if you need the current one).

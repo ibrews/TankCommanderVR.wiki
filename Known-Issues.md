@@ -1,40 +1,6 @@
 # Known Issues
 
-## Physical VR grab/poke never actually reaches cockpit controls
-
-**Status:** confirmed, not yet fixed (as of v0.6.5 / 2026-07-03).
-
-All six `VRControl` subclasses (`scripts/interactables.gd`) — `Lever`,
-`TwoAxisGrip`, `Knob`, `PushButton`, `ToggleSwitch`, `SafetyCover` — work
-correctly in isolation (`tools/xr_interaction_smoke.gd`, 14/14 pass). But
-the real rig's hand-proximity discovery
-(`scripts/xr_rig.gd`, `get_tree().get_nodes_in_group("vrcontrols")`, used
-in both the grab loop `_nearest_control()` and the poke loop in
-`_physics_process`) reads from a group that **nothing in the codebase ever
-populates** — confirmed with `git log --all -S'add_to_group("vrcontrols")'`
-across the entire repo history, zero hits.
-
-**Practical effect:** reaching out with a real hand or controller and
-grabbing a lever, flipping a switch, turning a knob, or pressing a button
-in the cockpit does not register. This does **not** affect gameplay through
-the thumbstick control scheme (see [How to Play](How-to-Play)) — driving,
-aiming, firing, reloading, rockets, MG, and restart all work via
-thumbsticks/buttons regardless.
-
-**Why it wasn't caught sooner:** desktop/keyboard testing
-(`scripts/desktop_rig.gd`) and the game's own internal/AI/network driving
-logic all read and write cockpit controls directly by dictionary key
-(`cockpit["controls"]["battery"]`), never through the group. Combined with
-the thumbstick fallback path above, the cockpit felt fully functional in
-every test that wasn't a human physically reaching for a control in a
-headset.
-
-**The fix** is a one-line `add_to_group("vrcontrols")` (in `VRControl`'s
-constructor or `cockpit_builder.gd`'s instantiation loop) — intentionally
-not yet applied, pending verification with real headset hands, since a
-finding this surprising deserves a live check (grab radius, false
-positives from both hand-poke loops scanning the same group every frame)
-rather than a blind patch.
+*Last synced with the codebase: 2026-07-30, v0.6.29.*
 
 ## No bare-hand equivalent for analog thumbstick input
 
@@ -53,6 +19,22 @@ MIT-licensed controller model (`assets/controllers/`), mechanically
 animated by real input — but it will render as invisible/absent on 3S if
 that fallback path regresses.
 
+## Foveation and shadow cost need a fresh on-device perf pass (v0.6.29)
+
+v0.6.29's visual-identity work found that foveated rendering had likely
+never actually been engaging in any prior build — `Viewport.vrs_mode` (the
+flag the Vulkan Mobile renderer needs to use it) was never set, even though
+`foveation_level` was. That's now fixed (`main.gd`, `_setup_rig()`), and
+`project.godot` turns on `foveation_dynamic`. Real-time sun shadows were
+also enabled for the first time in the shipped game (previously the game
+ran shadowless while `tools/store_capture.gd`'s marketing screenshots
+always had shadows on — the store art looked better than the game).
+Neither of these has been verified on real headset hardware yet: confirm
+in logcat that foveation actually engages (glow can auto-disable the
+subsampled-images path — worth an A/B), and re-measure the frame budget
+now that shadows are a real cost. The README's performance numbers predate
+this and are flagged there as needing a refresh.
+
 ## Store screenshot/cover-art upload
 
 Meta's App Lab store-listing assets (screenshots, hero image) need the web
@@ -65,7 +47,12 @@ worth re-attempting through automation.
 ## Reporting something new
 
 If you find something else while using this as a sample project, check
-first whether it's a thumbstick-vs-physical-control gap like the one above
-before assuming it's a design bug — several "why doesn't X work" reports
-during development turned out to be incomplete test assumptions, not
-engine bugs (see [Architecture](Architecture)'s QA harness section).
+first whether it's a thumbstick-vs-physical-control gap before assuming
+it's a design bug — several "why doesn't X work" reports during
+development turned out to be incomplete test assumptions, not engine bugs
+(see [Architecture](Architecture)'s QA harness section). Physical grab/poke
+(levers, switches, knobs, buttons) has been fully working since v0.6.6 —
+an earlier version of this page tracked a discovery bug there
+(`vrcontrols` group never populated) that was fixed that same session; if
+you're reading an older mirror of this page and it still says otherwise,
+that's stale.
