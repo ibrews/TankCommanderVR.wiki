@@ -157,3 +157,18 @@ files are prefixed by the run that took them (`gym_`, `balloon_`, `paint_`,
 in `docs/store-art/` is regenerated periodically via
 `tools/store_capture.gd` against whatever the game actually looks like at
 the time, not hand-touched-up.
+
+## The key that wasn't backed up (2026-10-11)
+After the visual-identity pass, the next upload (v0.6.30, built from the cockpit-reach audit) was rejected by Meta: *the APK is signed with a
+different certificate.* The signing key behind the live alpha had been Godot's auto-generated **debug keystore** — a single copy in a shared
+engine folder, never backed up, never fingerprinted — and Godot had silently generated a fresh one at the same path, so every export since
+had "succeeded" on the wrong identity. The original vanished sometime between 2026-07-31 and 2026-09-01. A day-long hunt (the build machine,
+Google Drive three ways, a MacBook, backups, the NTFS journal, and every agent transcript) found nothing, and Meta's own docs are clear that a
+lost key means an app can never be updated again.
+
+So the project moved to a **new Meta app** with a **new, purpose-made key**: backed up in three places (two local volumes plus a private
+repo) and restore-drilled from a fresh clone; the build tool now refuses to export unless the key's fingerprint matches the registered one and
+then verifies the finished APK's real signer; signing secrets were removed from the (public) export preset; and a fleet-wide runbook,
+registry and verifier now check key custody. The audit that followed found the same dead key had also signed a second App Lab app and
+fifteen test builds — the real lesson being that *a valid signature on the wrong identity is exactly how a lost key hides.* v0.7.0 is the
+first build of the new app.

@@ -120,10 +120,10 @@ delay=6.0
 
 ## Getting the game
 
-**[Get it on App Lab](https://www.meta.com/s/6mSdrdXX6)** (recommended) —
+**[Get it on App Lab](https://www.meta.com/s/53lmhEPTk)** (recommended) —
 open that link on your headset, accept the invite, and install like any
 other Quest app; future updates then show up as a normal "Update" in your
-App Lab library.
+App Lab library. *New app as of v0.7.0: the original alpha (v0.6.29) is frozen and can no longer be updated. The new build uses the package name `com.agilelens.tankcommandervr`, so it installs alongside the old one — uninstall the old build if you don't want both.*
 
 Or sideload the APK from
 [Releases](https://github.com/ibrews/TankCommanderVR/releases) onto a
