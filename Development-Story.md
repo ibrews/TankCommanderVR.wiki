@@ -172,3 +172,10 @@ then verifies the finished APK's real signer; signing secrets were removed from 
 registry and verifier now check key custody. The audit that followed found the same dead key had also signed a second App Lab app and
 fifteen test builds — the real lesson being that *a valid signature on the wrong identity is exactly how a lost key hides.* v0.7.0 is the
 first build of the new app.
+
+## v0.8.0: testing without a headset (2026-12-23)
+
+Headless suites, a seeded solo soak and two-process multiplayer scenarios, plus Meta's XR Simulator driven through
+[xrsim](https://github.com/ibrews/xrsim), turned up bugs that months of headset play had not pinned down: online guests starting solo games,
+enemies freezing after a vehicle swap, Volcano destroying the tank at spawn, and a fog setting that veiled every scene. The fog one is a useful
+Godot 4 trap: height fog does not depend on distance, so it tints your own hands.

@@ -1,6 +1,6 @@
 # How to Play
 
-*Last synced with the codebase: 2026-07-30, v0.6.29.*
+*Last synced with the codebase: 2026-12-23, v0.8.0.*
 
 ## Modes
 
@@ -29,11 +29,21 @@
   hotkey to trade). Both players render as full Rec-Room-style procedural
   avatars to each other (hip/head/hand IK, no imported skeletal assets),
   seated or on-foot, with names and team colors.
-- **Versus**: tank/jeep/boat/plane duel, first to five, with a live round
-  timer/scoreboard and host god-mode (change map/mode/difficulty, spawn
+- **Versus**: tank/jeep/boat/plane duel, first to five (or most kills at
+  time up), then a result board and an automatic rematch. Host god-mode (change map/mode/difficulty, spawn
   bots on the fly).
 - New players get voice coaching and cockpit hints; veterans can switch
   **HELP: OFF** in the menu and the tank computer stops repeating itself.
+
+## Fighting and rewards
+
+- Kills pop their points where they happen; chain them for double, triple
+  and rampage bonuses.
+- A red marker at the edge of your view points at whatever just hit you.
+- Wrecks can leave **repair** or **ammo** crates (solo). Drive over them.
+- Your best score and wave are kept for every battlefield.
+- The pause board has **Quit to hangar**, and says whether START will resume,
+  swap your vehicle or begin a new mission.
 
 ## Controls
 
