@@ -1,12 +1,12 @@
 # How to Play
 
-*Last synced with the codebase: 2026-12-23, v0.8.0.*
+*Last synced with the codebase: 2026-12-23, v0.8.2.*
 
 ## Modes
 
 - **Solo** waves across 13 battlefields — outdoor, city, town, mudpit,
   castle, gymnasium, beach, island, archipelago, volcano (flowing lava,
-  lethal eruptions), baby room (killable boss), and moon — plus a
+  lethal eruptions), baby room (a giant baby villain that hunts you: it turns slowly and stops to laugh after a stomp), and moon — plus a
   **DEBUG: KITCHEN SINK** level with one of every enemy type at close
   range, for fast smoke-testing. Easy / medium / hard difficulty. Day /
   golden hour / night-ops stealth (each level now has its own lighting
